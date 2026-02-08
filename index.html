@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Proposal 💍</title>
+
+<style>
+body{margin:0;font-family:Segoe UI;background:black;color:white;text-align:center;overflow-x:hidden;}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;}
+video.bg{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(0.4);}
+button{padding:14px 24px;border:none;border-radius:40px;font-size:18px;cursor:pointer;margin:10px;}
+.hidden{display:none;}
+#ring{font-size:90px;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);}}
+.heart{position:fixed;color:red;font-size:22px;animation:float 5s linear infinite;}
+@keyframes float{0%{transform:translateY(100vh);}100%{transform:translateY(-10vh);}}
+img{max-width:80%;border-radius:20px;margin-top:10px;}
+.chat{background:rgba(255,255,255,0.1);padding:15px;border-radius:15px;margin:5px;}
+</style>
+</head>
+
+<body>
+
+<video class="bg" autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-a-couple-walking-under-the-stars-1579/1080p.mp4">
+</video>
+
+<section id="start">
+<h1>Tap To Begin ❤️</h1>
+<button onclick="begin()">Start</button>
+</section>
+
+<section id="story" class="hidden">
+<h2 id="storyText"></h2>
+<img id="slide" src="photo1.jpg">
+<div class="chat hidden" id="chat">You: I think I'm falling for you ❤️</div>
+<button onclick="next()">Continue</button>
+</section>
+
+<section id="countdown" class="hidden">
+<h1>Something Important Is Coming ⏳</h1>
+<h2 id="timer"></h2>
+</section>
+
+<section id="proposal" class="hidden">
+<div id="ring">💍</div>
+<h1>Will you be mine forever?</h1>
+<button onclick="yes()">YES ❤️</button>
+<button onclick="move(this)">THINK AGAIN 😜</button>
+<h2 id="result"></h2>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+let HER_NAME="HER_NAME"; // change name
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let index=0;
+
+function speak(msg){
+let s=new SpeechSynthesisUtterance(msg);
+s.lang="en-US";
+speechSynthesis.speak(s);
+}
+
+function begin(){
+start.classList.add("hidden");
+story.classList.remove("hidden");
+let msg="Hey "+HER_NAME+"... you changed my life completely.";
+storyText.innerHTML=msg;
+speak(msg);
+slideshow();
+}
+
+function slideshow(){
+setInterval(()=>{
+index=(index+1)%photos.length;
+slide.src=photos[index];
+},2500);
+}
+
+function next(){
+chat.classList.remove("hidden");
+speak("Every moment with you feels magical.");
+story.classList.add("hidden");
+countdown.classList.remove("hidden");
+startTimer(5);
+}
+
+function startTimer(sec){
+let t=setInterval(()=>{
+timer.innerHTML=sec;
+sec--;
+if(sec<0){
+clearInterval(t);
+countdown.classList.add("hidden");
+proposal.classList.remove("hidden");
+speak(HER_NAME+", will you be mine forever?");
+}
+},1000);
+}
+
+function yes(){
+result.innerHTML="She Said YES ❤️ 🎉";
+confetti();
+hearts();
+}
+
+function hearts(){
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}}
+
+function move(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+</script>
+
+</body>
+</html>
